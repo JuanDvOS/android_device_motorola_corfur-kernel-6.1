@@ -1,5 +1,22 @@
-# Rhodep Linux 6.1 prebuilts
+# Moto G71 5G (`corfur`) Linux 6.1 kernel prebuilts
 
-Generated with the [Sedona kernel builder](https://github.com/Motorola-Sedona61/kernel_build) from the [kernel manifest](https://github.com/Motorola-Sedona61/kernel_manifest). The `6.1` directory is consumed by the Android board configuration.
+This repository contains experimental ARM64 kernel prebuilts for LineageOS 24.0 on the Motorola Moto G71 5G (`corfur`, Snapdragon 695 / SM6375). The [device tree](https://github.com/JuanDvOS/android_device_motorola_corfur-6.1) uses this repository at `device/motorola/corfur-kernel` and reads the artifacts from `device/motorola/corfur-kernel/6.1`.
 
-Rebuild with `./build.sh RHODEP` in a synced kernel workspace. The matching Image, DTs, modules and exported headers must be kept together. Build completion does not establish device compatibility.
+## Contents
+
+| Path under `6.1/` | Contents |
+| --- | --- |
+| `Image` | Linux `6.1.145-android14-0-sedona` ARM64 kernel |
+| `dtb/`, `dtbo.img` | Merged Blair base DTB and DT overlays for corfur DVT1B and DVT1D |
+| `modules/`, `vendor_modules/` | Recovery and vendor kernel modules, with separate load lists |
+| `kernel-headers/`, `kernel-uapi-headers.tar.gz` | Exported headers for the Android build |
+
+## Rebuilding
+
+Sync a kernel workspace using the [corfur kernel manifest](https://github.com/JuanDvOS/kernel_manifest/blob/lineage-24.0/default.xml). Run the [kernel builder](https://github.com/JuanDvOS/kernel_build) from the workspace root with LLVM 18 and `pahole` available:
+
+```sh
+./build.sh CORFUR --llvm /path/to/llvm-18/bin
+```
+
+The builder writes to `prebuilt/CORFUR/6.1/`. When updating the Android prebuilts, keep the Image, device trees, modules, load lists and headers from the same build together.
